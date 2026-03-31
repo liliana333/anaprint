@@ -1,0 +1,389 @@
+<style>
+
+  body {
+  background: #f8f9fa;
+  font-family: 'Segoe UI';
+}
+
+:root {
+  --color-principal: #212529;
+  --color-blanco: #ffffff;
+}
+.navbar {
+  background: var(--color-principal) !important;
+}
+
+/* Links */
+.navbar .nav-link {
+  color: var(--color-blanco) !important;
+  opacity: 0.8;
+  transition: 0.2s;
+}
+
+.navbar .nav-link:hover {
+  opacity: 1;
+}
+  
+
+.btn-dark {
+  background: var(--color-principal) !important;
+  border: none;
+}
+
+.btn-dark:hover {
+  background: #000 !important;
+}
+
+
+.btn-comprar {
+  width: 100%;
+  padding: 6px 12px !important; /* 🔥 forzado */
+  margin-top: 10px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem; /* 🔥 importante para que se vea más delgado */
+
+  background: #fff;
+  color: #212529;
+  border: 1px solid #212529;
+
+  transition: all 0.25s ease;
+}
+
+.btn-comprar:hover {
+  background: #212529;
+  color: #fff;
+}
+
+.btn-comprar:active {
+  transform: scale(0.97);
+}
+
+.card {
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+
+/* HEART */
+.like-icon {
+  cursor: pointer;
+  color: #333;
+  transition: all 0.2s ease;
+}
+
+/* estado activo */
+.like-icon.active {
+  color: #dc3545; /* rojo bootstrap */
+}
+
+
+/* CONTENEDOR */
+.container {
+  max-width: 500px;
+}
+
+/* TARJETA */
+.card {
+  border-radius: 16px;
+  overflow: hidden;
+  border: none;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  margin-bottom: 20px;
+}
+
+/* IMAGEN */
+.visual-carousel img {
+  height: 420px;
+  object-fit: cover;
+  background: #fff;
+}
+
+/* ICONOS */
+.iconos {
+  display: flex;
+  gap: 15px;
+  font-size: 1.4rem;
+}
+
+.iconos i {
+  cursor: pointer;
+  color: #333;
+}
+
+/* PRECIO */
+.precio-box {
+  background: #212529;
+  color: white;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+
+
+/* LEER MAS */
+/* CONTENEDOR GENERAL */
+.contenedor-texto {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #555;
+}
+
+/* TEXTO */
+.texto-preview {
+  display: inline;
+}
+
+/* CUANDO ESTÁ CORTADO */
+.texto-preview.cortado::after {
+  content: "... ";
+}
+
+/* SPAN VER MÁS */
+.leer-mas {
+  display: inline;
+  color: #65676b;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* HOVER */
+.leer-mas:hover {
+  text-decoration: underline;
+}
+
+/* OPCIONAL: efecto suave visual */
+.contenedor-texto {
+  transition: all 0.3s ease;
+}
+
+
+/* =========================
+   PUNTITOS TIPO INSTAGRAM
+========================= */
+
+.carousel-indicators {
+  bottom: 12px;
+  margin-bottom: 0;
+}
+
+/* puntitos */
+.carousel-indicators [data-bs-target] {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #bbb; /* gris claro */
+  opacity: 0.5;
+  margin: 0 4px;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+/* activo */
+.carousel-indicators .active {
+  background-color: #222; /* más oscuro */
+  opacity: 0.1;
+  transform: scale(1.2);
+}
+/* =========================
+   FLECHAS TIPO INSTAGRAM
+========================= */
+
+.carousel-control-prev,
+.carousel-control-next {
+  width: 40px;
+  height: 40px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0;
+  transition: 0.3s;
+}
+
+/* mostrar al hover o touch */
+.carousel:hover .carousel-control-prev,
+.carousel:hover .carousel-control-next {
+  opacity: 0.2;
+}
+
+/* icono dentro */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  background-color: rgba(0,0,0,0.4);
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  background-size: 50% 50%;
+}
+
+
+/* ES PARA QUE EN OCUPE TODA LA APANTALLA */
+.visual-carousel {
+  border-bottom: 1px solid #eee;
+}
+
+.visual-carousel img {
+  width: 100%;
+  height: 600PX;
+  object-fit: contain;
+}
+@media (max-width: 768px) {
+  .visual-carousel {
+    height: 60vh;
+  }
+}
+
+
+/* TAP ZOOM */
+.zoom-img {
+  transition: transform 0.35s ease;
+  cursor: zoom-in;
+}
+
+/* estado zoom */
+.zoom-img.zoom-activo {
+  transform: scale(1.6);
+  cursor: zoom-out;
+  z-index: 2;
+}
+
+/* evita que se corte feo */
+.carousel-item {
+  overflow: hidden;
+}
+
+.zoom-img.zoom-activo {
+  transform: scale(1.8);
+}
+
+.badge-mayoreo {
+  background: #198754; /* verde bootstrap */
+  color: #fff;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* CONTENEDOR GENERAL */
+#comments, .comments {
+  margin-top: 20px;
+}
+
+/* TARJETA GENERAL */
+.comments .comment-thread {
+  background: #fff;
+  border-radius: 15px;
+  padding: 15px;
+}
+
+/* CADA COMENTARIO */
+.comment {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+/* AVATAR */
+.comment .avatar-image-container img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+/* CUERPO */
+.comment .comment-block {
+  background: #f1f3f5;
+  padding: 10px 15px;
+  border-radius: 15px;
+  width: 100%;
+}
+
+/* NOMBRE */
+.comment .user a {
+  font-weight: bold;
+  color: #212529;
+  text-decoration: none;
+}
+
+/* TEXTO */
+.comment .comment-content {
+  font-size: 14px;
+  color: #333;
+  margin-top: 5px;
+}
+
+/* FECHA */
+.comment .datetime {
+  font-size: 12px;
+  color: #888;
+}
+
+/* RESPONDER */
+.comment .comment-actions a {
+  font-size: 12px;
+  color: #212529;
+  margin-right: 10px;
+  text-decoration: none;
+}
+
+/* INPUT COMENTARIO */
+#comment-editor {
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  padding: 10px;
+}
+
+/* BOTÓN PUBLICAR */
+.comment-form button {
+  background: #212529;
+  color: #fff;
+  border-radius: 20px;
+  padding: 6px 15px;
+  border: none;
+}
+
+.comment-form button:hover {
+  background: #000;
+}
+
+.comment {
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+.comment {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {opacity:0; transform: translateY(5px);}
+  to {opacity:1; transform: translateY(0);}
+}
+
+.ticket-box {
+  background: #fff;
+  border-radius: 15px;
+  padding: 15px;
+  border: 1px dashed #ccc;
+}
+
+.ticket-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.ticket-line.total {
+  font-weight: bold;
+  font-size: 16px;
+  border-top: 1px dashed #ccc;
+  padding-top: 8px;
+}
+    </style>
